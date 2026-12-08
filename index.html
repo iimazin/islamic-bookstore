@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>متجر كتب إسلامية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f6f4; --surface:#ffffff; --surface-2:#eaf0ec;
+    --ink:#14231d; --muted:#5b6d64; --line:#dbe4dd;
+    --brand:#0d4a38; --brand-ink:#ffffff; --brand-soft:#e2efe8;
+    --gold:#a87b24; --gold-soft:#f3ead2;
+    --wa:#1faa55; --wa-dark:#178a44;
+    --danger:#b3402e; --danger-soft:#f7e6e1;
+    --shadow:0 10px 30px rgba(13,58,44,.10);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1512; --surface:#12201a; --surface-2:#182a22;
+      --ink:#e8f0ea; --muted:#9db3a7; --line:#24382e;
+      --brand:#2e8a68; --brand-ink:#ffffff; --brand-soft:#173528;
+      --gold:#d3a94e; --gold-soft:#2c2413;
+      --wa:#22b45e; --wa-dark:#1b9a4e;
+      --danger:#e08a76; --danger-soft:#33201b;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(circle at 85% -10%, rgba(211,169,78,.35), transparent 45%),
+      radial-gradient(circle at 5% 115%, rgba(46,138,104,.55), transparent 50%),
+      linear-gradient(150deg,#0a3d2d 0%,#0d4a38 55%,#083325 100%);
+    color:#f2f7f3; padding:44px 0 40px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.14;
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0 22px, rgba(255,255,255,.5) 22px 23px),
+      repeating-linear-gradient(-45deg, transparent 0 22px, rgba(255,255,255,.5) 22px 23px);
+    mask-image:linear-gradient(to bottom, transparent, #000 70%);
+    -webkit-mask-image:linear-gradient(to bottom, transparent, #000 70%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{
+    font-family:"Amiri",serif; font-weight:700;
+    font-size:clamp(2rem,5.5vw,3.2rem); line-height:1.25; margin:0 0 8px;
+  }
+  .hero h1 .gold{color:#e3bc63}
+  .hero p{margin:0 0 24px;color:#cfe3d8;font-size:1.05rem;max-width:620px;line-height:1.8}
+  .searchbar{
+    display:flex; gap:10px; background:#fff; border-radius:999px; padding:6px;
+    max-width:680px; box-shadow:0 14px 34px rgba(0,0,0,.28);
+  }
+  .searchbar input{
+    flex:1; min-width:0; border:0; outline:0; background:transparent; color:#14231d;
+    padding:10px 16px; font-size:1rem; min-height:44px;
+  }
+  .searchbar input::placeholder{color:#7d8f85}
+  .searchbar button{
+    border:0; border-radius:999px; background:var(--brand); color:#fff;
+    padding:0 26px; font-weight:600; min-height:44px;
+  }
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;color:#cfe3d8;font-size:.95rem}
+  .hero-stats b{color:#fff}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .toolbar-in{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+  .chip{
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:8px 16px; min-height:40px; font-weight:500;
+  }
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .sort{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem}
+  .sort select{
+    border:1px solid var(--line); background:var(--surface); border-radius:10px;
+    padding:8px 10px; min-height:40px;
+  }
+  .cart-btn{
+    position:relative; border:0; border-radius:999px; background:var(--gold);
+    color:#fff; padding:10px 20px; font-weight:700; min-height:44px;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .cart-count{
+    background:#fff; color:#7c5a14; border-radius:999px; min-width:24px; height:24px;
+    display:inline-flex; align-items:center; justify-content:center; font-size:.85rem; padding:0 6px;
+  }
+
+  /* ---------- Grid & cards ---------- */
+  main{padding:30px 0 10px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+  .section-head h2{font-family:"Amiri",serif;font-size:1.9rem;margin:0}
+  .result-count{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .cover{
+    aspect-ratio:4/4.6; position:relative; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; gap:10px;
+    padding:26px 22px; color:#f5eedd; overflow:hidden; border:0; width:100%;
+  }
+  .cover::before{
+    content:""; position:absolute; inset:12px; border:1.5px solid rgba(227,188,99,.75);
+    border-radius:4px; pointer-events:none;
+  }
+  .cover::after{
+    content:""; position:absolute; inset:18px; border:1px solid rgba(227,188,99,.4);
+    border-radius:3px; pointer-events:none;
+  }
+  .cover .orn{width:34px;height:34px;color:#e3bc63;flex:none}
+  .cover .c-title{font-family:"Amiri",serif;font-weight:700;font-size:1.65rem;line-height:1.5}
+  .cover .c-author{font-size:.95rem;color:rgba(245,238,221,.85)}
+  .cover .c-rule{width:54px;height:1px;background:rgba(227,188,99,.8)}
+  .stock{
+    position:absolute; top:14px; inset-inline-start:14px; z-index:2;
+    font-size:.78rem; font-weight:700; padding:4px 10px; border-radius:999px;
+    background:rgba(20,120,70,.92); color:#fff;
+  }
+  .stock.out{background:rgba(150,52,36,.94)}
+  .card-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .cat{font-size:.82rem;color:var(--gold);font-weight:700}
+  .card h3{margin:0;font-size:1.12rem;line-height:1.5}
+  .author{color:var(--muted);font-size:.94rem}
+  .price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:10px}
+  .price{font-size:1.35rem;font-weight:700;color:var(--brand)}
+  @media (prefers-color-scheme: dark){.price{color:#7fd3ab}}
+  .price small{font-size:.85rem;font-weight:500;color:var(--muted)}
+  .card-actions{display:flex;gap:8px;margin-top:10px}
+  .btn{
+    border-radius:12px; padding:11px 14px; min-height:46px; font-weight:600;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    text-decoration:none; border:1px solid transparent; font-size:.98rem;
+  }
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-wa{background:var(--wa);color:#fff;flex:1.35}
+  .btn-wa:hover{background:var(--wa-dark)}
+  .btn-ghost{background:var(--surface-2);color:var(--ink);border-color:var(--line);flex:1}
+  .btn-add{background:var(--brand-soft);color:var(--brand);flex:1}
+  @media (prefers-color-scheme: dark){.btn-add{color:#8fd8b4}}
+  .card-actions .btn{padding-inline:8px}
+
+  .empty{
+    text-align:center; padding:56px 20px; background:var(--surface);
+    border:1px dashed var(--line); border-radius:var(--radius);
+  }
+  .empty h3{font-family:"Amiri",serif;font-size:1.6rem;margin:0 0 8px}
+  .empty p{color:var(--muted);margin:0 auto 20px;max-width:460px;line-height:1.8}
+
+  /* ---------- Request section ---------- */
+  .request{
+    margin:44px 0 8px; border-radius:20px; padding:34px;
+    background:linear-gradient(150deg,var(--brand-soft),var(--surface));
+    border:1px solid var(--line);
+    display:grid; grid-template-columns:1fr 1.1fr; gap:34px; align-items:start;
+  }
+  .request h2{font-family:"Amiri",serif;font-size:2rem;margin:0 0 10px;line-height:1.4}
+  .request p{color:var(--muted);line-height:1.9;margin:0}
+  .request form{display:grid;gap:14px}
+  .field label{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
+  .field input,.field textarea{
+    width:100%; border:1px solid var(--line); border-radius:12px; background:var(--surface);
+    padding:12px 14px; min-height:48px; outline:none;
+  }
+  .field textarea{min-height:84px;resize:vertical}
+  .field input:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .field .err{display:none;color:var(--danger);font-size:.88rem;margin-top:5px}
+  .field.invalid input{border-color:var(--danger)}
+  .field.invalid .err{display:block}
+  .request .btn-wa{width:100%;font-size:1.05rem;padding:14px}
+
+  footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted)}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot-wa{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--wa-dark);text-decoration:none;padding:8px 0}
+  @media (prefers-color-scheme: dark){.foot-wa{color:#4fd07f}}
+  .foot-wa svg{width:20px;height:20px}
+
+  /* ---------- Modal & drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(6,20,15,.55); z-index:60;
+    display:none; align-items:flex-end; justify-content:center; padding:0;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    background:var(--surface); width:100%; max-width:860px; max-height:92dvh; overflow:auto;
+    border-radius:22px 22px 0 0; padding:26px; position:relative;
+    padding-bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media (min-width:760px){
+    .overlay{align-items:center;padding:24px}
+    .sheet{border-radius:22px}
+  }
+  .close-x{
+    position:absolute; top:14px; inset-inline-end:14px; width:42px; height:42px;
+    border-radius:50%; border:1px solid var(--line); background:var(--surface-2);
+    font-size:1.15rem; line-height:1; z-index:3;
+  }
+  .detail{display:grid;grid-template-columns:250px 1fr;gap:28px}
+  .detail .cover{border-radius:12px;aspect-ratio:4/5.2}
+  .detail h2{font-family:"Amiri",serif;font-size:2.1rem;margin:2px 0 4px;line-height:1.4}
+  .detail .d-author{color:var(--muted);font-size:1.05rem;margin-bottom:14px}
+  .detail .desc{line-height:1.95;margin:0 0 18px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+  .meta div{background:var(--surface-2);border-radius:12px;padding:10px 14px}
+  .meta dt{font-size:.82rem;color:var(--muted);margin-bottom:2px}
+  .meta dd{margin:0;font-weight:600}
+  .buy-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .qty button{width:46px;min-height:50px;border:0;background:var(--surface-2);font-size:1.2rem}
+  .qty output{min-width:44px;text-align:center;font-weight:700}
+  .buy-row .btn-wa{flex:1;min-width:200px;font-size:1.05rem}
+  .buy-row .btn-add{flex:0 1 auto;padding-inline:20px}
+
+  .drawer-sheet{max-width:560px}
+  .drawer-sheet h2{font-family:"Amiri",serif;font-size:1.8rem;margin:0 0 18px}
+  .cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+  .cart-item .thumb{
+    width:52px;height:66px;border-radius:7px;flex:none;color:#f5eedd;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:"Amiri",serif;font-weight:700;font-size:.72rem;line-height:1.4;padding:5px;
+    border:1px solid rgba(227,188,99,.7);
+  }
+  .cart-item .ci-info{flex:1;min-width:0}
+  .cart-item .ci-title{font-weight:700}
+  .cart-item .ci-price{color:var(--muted);font-size:.92rem}
+  .cart-item .qty button{width:38px;min-height:40px}
+  .cart-item .qty output{min-width:34px}
+  .remove{border:0;background:none;color:var(--danger);font-size:.9rem;padding:8px 4px;min-height:40px}
+  .cart-total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;padding:18px 0}
+  .cart-empty{text-align:center;color:var(--muted);padding:34px 0;line-height:1.9}
+  .drawer-sheet .btn-wa{width:100%;font-size:1.05rem;padding:14px}
+
+  .toast{
+    position:fixed; bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    inset-inline:0; margin-inline:auto; width:fit-content; max-width:92vw; z-index:80;
+    background:var(--brand); color:#fff; padding:13px 22px; border-radius:999px;
+    font-weight:600; box-shadow:var(--shadow); opacity:0; transform:translateY(12px);
+    pointer-events:none; transition:opacity .25s ease, transform .25s ease; text-align:center;
+  }
+  .toast.show{opacity:1;transform:none}
+
+  @media (max-width:720px){
+    .hero{padding:34px 0 32px}
+    .toolbar{position:static}
+    .toolbar-in{gap:10px}
+    .chips{display:grid;grid-template-columns:repeat(3,1fr);flex-basis:100%}
+    .chip{padding:7px 4px;min-height:38px;font-size:.92rem;text-align:center}
+    .sort{flex:1;margin-inline-end:178px}
+    .sort select{flex:1;min-width:0}
+    .cart-btn{
+      position:fixed; z-index:40;
+      bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      inset-inline-end:16px; box-shadow:0 12px 28px rgba(90,64,10,.4);
+    }
+    .toast{bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .grid{grid-template-columns:repeat(2,1fr);gap:13px}
+    .cover{padding:20px 14px}
+    .cover .c-title{font-size:1.2rem}
+    .cover .c-author{font-size:.82rem}
+    .card-body{padding:12px}
+    .card h3{font-size:1rem}
+    .card-actions{flex-direction:column}
+    .card-actions .btn{min-height:44px;width:100%}
+    .request{grid-template-columns:1fr;padding:24px 20px;gap:22px}
+    .detail{grid-template-columns:1fr;gap:20px}
+    .detail .cover{max-width:250px;margin:0 auto;width:100%}
+    .sheet{padding:20px}
+    .searchbar button{padding:0 18px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>مكتبة <span class="gold">النور</span> للكتب الإسلامية</h1>
+    <p>تفسير وحديث وفقه وسيرة وتزكية — ابحث عن كتابك، واطّلع على تفاصيله، ثم اطلبه مباشرة عبر واتساب. وإن لم تجده عندنا، اطلبه وسنوفره لك بإذن الله.</p>
+    <form class="searchbar" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="ابحث باسم الكتاب أو المؤلف…" aria-label="ابحث باسم الكتاب أو المؤلف" autocomplete="off">
+      <button type="submit">بحث</button>
+    </form>
+    <div class="hero-stats">
+      <span><b id="statBooks">–</b> كتاب في المتجر</span>
+      <span><b id="statCats">–</b> تصنيفات</span>
+      <span>الطلب والتوصيل عبر <b>واتساب</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap toolbar-in">
+    <nav class="chips" id="chips" aria-label="تصنيفات الكتب"></nav>
+    <label class="sort">ترتيب
+      <select id="sortSel" aria-label="ترتيب الكتب">
+        <option value="featured">الأبرز</option>
+        <option value="price-asc">السعر: من الأقل</option>
+        <option value="price-desc">السعر: من الأعلى</option>
+        <option value="title">العنوان أ–ي</option>
+      </select>
+    </label>
+    <button class="cart-btn" id="cartBtn" type="button">
+      سلة الطلب <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="section-head">
+    <h2 id="gridTitle">كتب المتجر</h2>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="empty" id="empty" hidden>
+    <h3>لم نجد هذا الكتاب</h3>
+    <p id="emptyText">لا توجد نتائج مطابقة لبحثك. يمكنك طلب الكتاب عبر واتساب وسنبحث عنه ونوفره لك.</p>
+    <a class="btn btn-wa" id="emptyWa" href="#" target="_blank" rel="noopener" style="max-width:340px;margin:0 auto"></a>
+  </div>
+
+  <section class="request" id="request">
+    <div>
+      <h2>تبحث عن كتاب غير متوفر؟</h2>
+      <p>اكتب اسم الكتاب الذي تريده، وسنرسل طلبك مباشرة إلى واتساب المتجر. سنبحث عنه لدى دور النشر والموزعين ونرد عليك بالسعر وموعد التوفر بإذن الله.</p>
+    </div>
+    <form id="requestForm" novalidate>
+      <div class="field" id="reqTitleField">
+        <label for="reqTitle">اسم الكتاب المطلوب *</label>
+        <input id="reqTitle" type="text" placeholder="مثال: فتح الباري شرح صحيح البخاري">
+        <span class="err">من فضلك اكتب اسم الكتاب.</span>
+      </div>
+      <div class="field">
+        <label for="reqAuthor">المؤلف (اختياري)</label>
+        <input id="reqAuthor" type="text" placeholder="مثال: ابن حجر العسقلاني">
+      </div>
+      <div class="field">
+        <label for="reqNotes">ملاحظات (اختياري)</label>
+        <textarea id="reqNotes" placeholder="طبعة معينة، عدد النسخ، مدينة التوصيل…"></textarea>
+      </div>
+      <button class="btn btn-wa" type="submit" id="reqSubmit"></button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>مكتبة النور للكتب الإسلامية — الطلب والدفع عند الاستلام بالتنسيق عبر واتساب.</span>
+    <a class="foot-wa" id="footWa" href="#" target="_blank" rel="noopener"></a>
+  </div>
+</footer>
+
+<!-- Book details -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="sheet">
+    <button class="close-x" type="button" data-close aria-label="إغلاق">✕</button>
+    <div class="detail" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Cart -->
+<div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="sheet drawer-sheet">
+    <button class="close-x" type="button" data-close aria-label="إغلاق">✕</button>
+    <h2 id="cartTitle">سلة الطلب</h2>
+    <div id="cartBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var WA_NUMBER = "201224854695";
+
+var BOOKS = [
+  {id:1, title:"رياض الصالحين", author:"الإمام النووي", cat:"حديث وتزكية", price:320, pages:704, binding:"تجليد فني", stock:true, color:"#0d4a38",
+   desc:"من أشهر كتب الحديث في الأخلاق والآداب والترغيب والترهيب، جمع فيه الإمام النووي أبوابًا في الإخلاص والتوبة والصبر والصدق وغيرها من أبواب تزكية النفس، مع شرح موجز لغريب الألفاظ."},
+  {id:2, title:"صحيح البخاري", author:"الإمام البخاري", cat:"حديث", price:1450, pages:1600, binding:"مجلدان – تجليد فني", stock:true, color:"#1d3557",
+   desc:"أصح كتاب بعد كتاب الله عند أهل السنة، جمع فيه الإمام البخاري أحاديث النبي ﷺ المسندة الصحيحة مرتبة على أبواب الفقه والسيرة والتفسير. طبعة مشكولة بعناية."},
+  {id:3, title:"تفسير ابن كثير", author:"الحافظ ابن كثير", cat:"تفسير", price:980, pages:2200, binding:"4 مجلدات – تجليد فني", stock:true, color:"#5b2a2a",
+   desc:"تفسير القرآن العظيم، من أجلّ التفاسير بالمأثور؛ يفسر القرآن بالقرآن ثم بالسنة ثم بأقوال الصحابة والتابعين، مع نقد للروايات وترجيح بين الأقوال."},
+  {id:4, title:"زاد المعاد", author:"ابن قيم الجوزية", cat:"سيرة وفقه", price:650, pages:1500, binding:"3 مجلدات – تجليد فني", stock:true, color:"#6b4a1f",
+   desc:"زاد المعاد في هدي خير العباد ﷺ: سيرة النبي ﷺ وهديه في عباداته ومعاملاته وغزواته وطبّه، بأسلوب جامع بين السيرة والفقه والفوائد العملية."},
+  {id:5, title:"إحياء علوم الدين", author:"الإمام الغزالي", cat:"تزكية", price:890, pages:1900, binding:"4 مجلدات – تجليد فني", stock:true, color:"#3d2b5c",
+   desc:"موسوعة الغزالي في العبادات والعادات والمهلكات والمنجيات؛ من أعظم كتب تزكية النفس وإصلاح القلب ومعرفة آفاته وعلاجها."},
+  {id:6, title:"الرحيق المختوم", author:"صفي الرحمن المباركفوري", cat:"سيرة", price:380, pages:616, binding:"تجليد فني", stock:true, color:"#14532d",
+   desc:"بحث في السيرة النبوية على صاحبها أفضل الصلاة والسلام، فاز بالجائزة الأولى لرابطة العالم الإسلامي؛ سيرة موثقة بأسلوب سهل مناسب لجميع القراء."},
+  {id:7, title:"فقه السنة", author:"السيد سابق", cat:"فقه", price:540, pages:1250, binding:"3 مجلدات – غلاف ورقي", stock:true, color:"#0f4c5c",
+   desc:"عرض مبسط لأحكام الفقه مستمدة من الكتاب والسنة الصحيحة بعيدًا عن التعصب المذهبي، مناسب للمبتدئين في طلب الفقه."},
+  {id:8, title:"الأربعون النووية", author:"الإمام النووي", cat:"حديث", price:90, pages:128, binding:"غلاف ورقي", stock:true, color:"#7a3b1e",
+   desc:"اثنان وأربعون حديثًا جمعها الإمام النووي تعد من قواعد الإسلام وجوامع كلمه ﷺ، مع شرح موجز. متن مناسب للحفظ والمدارسة."},
+  {id:9, title:"حصن المسلم", author:"سعيد بن وهف القحطاني", cat:"أذكار", price:45, pages:160, binding:"جيب – غلاف ورقي", stock:true, color:"#155e4b",
+   desc:"أذكار الكتاب والسنة في اليوم والليلة ومناسبات الحياة المختلفة، بحجم الجيب مناسب للحمل اليومي والإهداء."},
+  {id:10, title:"مدارج السالكين", author:"ابن قيم الجوزية", cat:"تزكية", price:720, pages:1400, binding:"3 مجلدات – تجليد فني", stock:false, color:"#4a2c3a",
+   desc:"شرح منازل السائرين للهروي؛ رحلة في مقامات العبودية من اليقظة والتوبة إلى المحبة والرضا، من أعمق كتب ابن القيم في أعمال القلوب."},
+  {id:11, title:"بداية المجتهد ونهاية المقتصد", author:"ابن رشد الحفيد", cat:"فقه", price:610, pages:1100, binding:"مجلدان – تجليد فني", stock:true, color:"#274156",
+   desc:"كتاب في الفقه المقارن يعرض مسائل الخلاف بين المذاهب وأسبابها وأدلة كل فريق، من أهم مداخل دراسة الفقه المقارن."},
+  {id:12, title:"سير أعلام النبلاء", author:"الإمام الذهبي", cat:"تراجم وتاريخ", price:1750, pages:5200, binding:"12 مجلدًا – تجليد فني", stock:false, color:"#3a3a2e",
+   desc:"موسوعة الذهبي في تراجم أعلام الإسلام من الصحابة والتابعين والعلماء والأدباء عبر القرون، بتحقيق شعيب الأرناؤوط وآخرين."},
+  {id:13, title:"شرح العقيدة الطحاوية", author:"ابن أبي العز الحنفي", cat:"عقيدة", price:430, pages:800, binding:"تجليد فني", stock:true, color:"#21343f",
+   desc:"شرح متن العقيدة الطحاوية في أصول عقيدة أهل السنة والجماعة، مدعوم بالأدلة من الكتاب والسنة وأقوال السلف."},
+  {id:14, title:"متن الآجرومية", author:"ابن آجروم الصنهاجي", cat:"لغة عربية", price:75, pages:96, binding:"غلاف ورقي", stock:true, color:"#5c4a1f",
+   desc:"المتن المشهور في علم النحو للمبتدئين، مع شرح مبسط وأمثلة تطبيقية؛ بداية موفقة لطالب العربية."}
+];
+
+var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.22 8.23zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>';
+var ORN = '<svg class="orn" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="12" y="12" width="24" height="24"/><rect x="12" y="12" width="24" height="24" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="3.2" fill="currentColor" stroke="none"/></svg>';
+
+function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+function fmt(n){ return n.toLocaleString("ar-EG"); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function normalize(s){
+  return String(s||"").toLowerCase()
+    .replace(/[ً-ٰٟ]/g,"")
+    .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .trim();
+}
+function bookById(id){ for(var i=0;i<BOOKS.length;i++) if(BOOKS[i].id===id) return BOOKS[i]; return null; }
+function buyText(book, qty){
+  var lines = ["السلام عليكم، أرغب في شراء هذا الكتاب من مكتبة النور:", "",
+    "📚 " + book.title, "المؤلف: " + book.author,
+    "السعر: " + fmt(book.price) + " ج.م"];
+  if(qty && qty > 1){
+    lines.push("الكمية: " + fmt(qty));
+    lines.push("الإجمالي: " + fmt(book.price * qty) + " ج.م");
+  }
+  lines.push("", "من فضلكم تأكيد التوفر وطريقة التوصيل والدفع.");
+  return lines.join("\n");
+}
+function unavailableText(book){
+  return ["السلام عليكم، أبحث عن هذا الكتاب وهو غير متوفر حاليًا في المتجر:", "",
+    "📚 " + book.title, "المؤلف: " + book.author, "",
+    "هل يمكن توفيره؟ وما سعره وموعد توفره؟"].join("\n");
+}
+
+var state = { q:"", cat:"الكل", sort:"featured" };
+var cart = {}; /* id -> qty */
+
+var grid = document.getElementById("grid");
+var emptyEl = document.getElementById("empty");
+
+function coverHTML(book, clickable){
+  var inner = ORN +
+    '<span class="c-title">' + esc(book.title) + '</span>' +
+    '<span class="c-rule"></span>' +
+    '<span class="c-author">' + esc(book.author) + '</span>';
+  var stock = '<span class="stock' + (book.stock ? "" : " out") + '">' + (book.stock ? "متوفر" : "نفد مؤقتًا") + '</span>';
+  if(clickable){
+    return '<button type="button" class="cover" style="background:linear-gradient(160deg,' + book.color + ',#0a1f18 140%)" data-detail="' + book.id + '" aria-label="تفاصيل كتاب ' + esc(book.title) + '">' + stock + inner + '</button>';
+  }
+  return '<div class="cover" style="background:linear-gradient(160deg,' + book.color + ',#0a1f18 140%)">' + stock + inner + '</div>';
+}
+
+function cardHTML(book){
+  var action = book.stock
+    ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(buyText(book,1)) + '">' + WA_ICON + 'اشترِ الآن</a>' +
+      '<button type="button" class="btn btn-add" data-add="' + book.id + '">أضف للسلة</button>'
+    : '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(unavailableText(book)) + '">' + WA_ICON + 'اطلب توفيره</a>' +
+      '<button type="button" class="btn btn-ghost" data-detail="' + book.id + '">التفاصيل</button>';
+  return '<article class="card">' + coverHTML(book,true) +
+    '<div class="card-body">' +
+      '<span class="cat">' + esc(book.cat) + '</span>' +
+      '<h3>' + esc(book.title) + '</h3>' +
+      '<span class="author">' + esc(book.author) + '</span>' +
+      '<div class="price-row"><span class="price">' + fmt(book.price) + ' <small>ج.م</small></span></div>' +
+      '<div class="card-actions">' + action + '</div>' +
+    '</div></article>';
+}
+
+function visibleBooks(){
+  var q = normalize(state.q);
+  var list = BOOKS.filter(function(b){
+    if(state.cat !== "الكل" && b.cat !== state.cat) return false;
+    if(!q) return true;
+    return normalize(b.title + " " + b.author + " " + b.cat).indexOf(q) !== -1;
+  });
+  if(state.sort === "price-asc") list.sort(function(a,b){return a.price-b.price;});
+  else if(state.sort === "price-desc") list.sort(function(a,b){return b.price-a.price;});
+  else if(state.sort === "title") list.sort(function(a,b){return a.title.localeCompare(b.title,"ar");});
+  return list;
+}
+
+function render(){
+  var list = visibleBooks();
+  grid.innerHTML = list.map(cardHTML).join("");
+  grid.hidden = list.length === 0;
+  emptyEl.hidden = list.length !== 0;
+  document.getElementById("resultCount").textContent =
+    list.length ? ("عرض " + fmt(list.length) + " من " + fmt(BOOKS.length) + " كتابًا") : "";
+  document.getElementById("gridTitle").textContent =
+    state.q ? ("نتائج البحث عن «" + state.q + "»") : (state.cat === "الكل" ? "كتب المتجر" : "كتب " + state.cat);
+  if(!list.length){
+    var term = state.q || state.cat;
+    document.getElementById("emptyWa").innerHTML = WA_ICON + "اطلب «" + esc(term) + "» عبر واتساب";
+    document.getElementById("emptyWa").href = waLink(
+      "السلام عليكم، أبحث عن كتاب «" + term + "» ولم أجده في المتجر. هل يمكن توفيره؟");
+  }
+}
+
+/* Categories */
+var cats = ["الكل"];
+BOOKS.forEach(function(b){ if(cats.indexOf(b.cat) === -1) cats.push(b.cat); });
+var chipsEl = document.getElementById("chips");
+chipsEl.innerHTML = cats.map(function(c){
+  return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === state.cat) + '">' + esc(c) + '</button>';
+}).join("");
+chipsEl.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-cat]"); if(!btn) return;
+  state.cat = btn.getAttribute("data-cat");
+  chipsEl.querySelectorAll(".chip").forEach(function(ch){
+    ch.setAttribute("aria-pressed", String(ch.getAttribute("data-cat") === state.cat));
+  });
+  render();
+});
+
+document.getElementById("statBooks").textContent = fmt(BOOKS.length);
+document.getElementById("statCats").textContent = fmt(cats.length - 1);
+
+var searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("input", function(){ state.q = searchInput.value.trim(); render(); });
+document.getElementById("searchForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  state.q = searchInput.value.trim(); render();
+  document.getElementById("gridTitle").scrollIntoView({behavior:"smooth", block:"start"});
+});
+document.getElementById("sortSel").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+
+/* ---------- Toast ---------- */
+var toastTimer;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- Cart ---------- */
+function cartCount(){ var n=0; for(var k in cart) n += cart[k]; return n; }
+function cartTotal(){ var s=0; for(var k in cart) s += bookById(+k).price * cart[k]; return s; }
+function syncCartBadge(){ document.getElementById("cartCount").textContent = fmt(cartCount()); }
+
+function addToCart(id, qty){
+  cart[id] = (cart[id] || 0) + (qty || 1);
+  syncCartBadge();
+  toast("أُضيف «" + bookById(id).title + "» إلى سلة الطلب");
+}
+
+function renderCart(){
+  var body = document.getElementById("cartBody");
+  var ids = Object.keys(cart);
+  if(!ids.length){
+    body.innerHTML = '<p class="cart-empty">سلة الطلب فارغة.<br>أضف الكتب التي تريدها ثم أرسل طلبك عبر واتساب مرة واحدة.</p>';
+    return;
+  }
+  var html = ids.map(function(id){
+    var b = bookById(+id), q = cart[id];
+    return '<div class="cart-item">' +
+      '<div class="thumb" style="background:linear-gradient(160deg,' + b.color + ',#0a1f18 140%)">' + esc(b.title) + '</div>' +
+      '<div class="ci-info"><div class="ci-title">' + esc(b.title) + '</div>' +
+      '<div class="ci-price">' + fmt(b.price) + ' ج.م × ' + fmt(q) + ' = ' + fmt(b.price*q) + ' ج.م</div>' +
+      '<button type="button" class="remove" data-remove="' + b.id + '">حذف</button></div>' +
+      '<span class="qty"><button type="button" data-dec="' + b.id + '" aria-label="إنقاص">−</button>' +
+      '<output>' + fmt(q) + '</output>' +
+      '<button type="button" data-inc="' + b.id + '" aria-label="زيادة">+</button></span>' +
+    '</div>';
+  }).join("");
+  var lines = ["السلام عليكم، أرغب في طلب الكتب التالية من مكتبة النور:", ""];
+  ids.forEach(function(id, i){
+    var b = bookById(+id);
+    lines.push((i+1) + ". " + b.title + " — " + fmt(cart[id]) + " × " + fmt(b.price) + " = " + fmt(b.price*cart[id]) + " ج.م");
+  });
+  lines.push("", "الإجمالي: " + fmt(cartTotal()) + " ج.م", "من فضلكم تأكيد التوفر وطريقة التوصيل والدفع.");
+  html += '<div class="cart-total"><span>الإجمالي</span><span>' + fmt(cartTotal()) + ' ج.م</span></div>' +
+    '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(lines.join("\n")) + '">' + WA_ICON + 'إرسال الطلب عبر واتساب</a>';
+  body.innerHTML = html;
+}
+
+/* ---------- Detail ---------- */
+var detailQty = 1, detailId = null;
+function openDetail(id){
+  var b = bookById(id); if(!b) return;
+  detailId = id; detailQty = 1;
+  var buyBtn = b.stock
+    ? '<a class="btn btn-wa" id="dBuy" target="_blank" rel="noopener" href="' + waLink(buyText(b,1)) + '">' + WA_ICON + 'اشترِ عبر واتساب</a>' +
+      '<button type="button" class="btn btn-add" id="dAdd">أضف للسلة</button>'
+    : '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink(unavailableText(b)) + '">' + WA_ICON + 'اطلب توفيره عبر واتساب</a>';
+  document.getElementById("detailBody").innerHTML =
+    coverHTML(b,false) +
+    '<div>' +
+      '<span class="cat">' + esc(b.cat) + '</span>' +
+      '<h2 id="dTitle">' + esc(b.title) + '</h2>' +
+      '<div class="d-author">' + esc(b.author) + '</div>' +
+      '<p class="desc">' + esc(b.desc) + '</p>' +
+      '<dl class="meta">' +
+        '<div><dt>السعر</dt><dd>' + fmt(b.price) + ' ج.م</dd></div>' +
+        '<div><dt>عدد الصفحات</dt><dd>' + fmt(b.pages) + ' صفحة</dd></div>' +
+        '<div><dt>التجليد</dt><dd>' + esc(b.binding) + '</dd></div>' +
+        '<div><dt>الحالة</dt><dd>' + (b.stock ? "متوفر" : "نفد مؤقتًا") + '</dd></div>' +
+      '</dl>' +
+      '<div class="buy-row">' +
+        (b.stock ? '<span class="qty"><button type="button" id="dDec" aria-label="إنقاص الكمية">−</button><output id="dQty">١</output><button type="button" id="dInc" aria-label="زيادة الكمية">+</button></span>' : '') +
+        buyBtn +
+      '</div>' +
+    '</div>';
+  openOverlay("detailOverlay");
+  if(b.stock){
+    var qtyOut = document.getElementById("dQty");
+    function syncQty(){
+      qtyOut.textContent = fmt(detailQty);
+      document.getElementById("dBuy").href = waLink(buyText(b, detailQty));
+    }
+    document.getElementById("dInc").addEventListener("click", function(){ detailQty = Math.min(99, detailQty+1); syncQty(); });
+    document.getElementById("dDec").addEventListener("click", function(){ detailQty = Math.max(1, detailQty-1); syncQty(); });
+    document.getElementById("dAdd").addEventListener("click", function(){ addToCart(b.id, detailQty); });
+  }
+}
+
+/* ---------- Overlays ---------- */
+function openOverlay(id){
+  document.getElementById(id).classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeOverlays(){
+  document.querySelectorAll(".overlay.open").forEach(function(o){ o.classList.remove("open"); });
+  document.body.style.overflow = "";
+}
+document.querySelectorAll(".overlay").forEach(function(o){
+  o.addEventListener("click", function(e){
+    if(e.target === o || e.target.closest("[data-close]")) closeOverlays();
+  });
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeOverlays(); });
+
+document.getElementById("cartBtn").addEventListener("click", function(){ renderCart(); openOverlay("cartOverlay"); });
+
+document.addEventListener("click", function(e){
+  var d = e.target.closest("[data-detail]");
+  if(d){ openDetail(+d.getAttribute("data-detail")); return; }
+  var a = e.target.closest("[data-add]");
+  if(a){ addToCart(+a.getAttribute("data-add"), 1); return; }
+  var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
+  if(inc){ cart[inc.getAttribute("data-inc")]++; }
+  else if(dec){ var id = dec.getAttribute("data-dec"); cart[id]--; if(cart[id] < 1) delete cart[id]; }
+  else if(rem){ delete cart[rem.getAttribute("data-remove")]; }
+  else return;
+  syncCartBadge(); renderCart();
+});
+
+/* ---------- Request unavailable book ---------- */
+document.getElementById("reqSubmit").innerHTML = WA_ICON + "أرسل الطلب عبر واتساب";
+document.getElementById("footWa").innerHTML = WA_ICON + "تواصل معنا واتساب: ‎+20 122 485 4695";
+document.getElementById("footWa").href = waLink("السلام عليكم، أستفسر عن كتب مكتبة النور.");
+
+document.getElementById("requestForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var title = document.getElementById("reqTitle").value.trim();
+  var author = document.getElementById("reqAuthor").value.trim();
+  var notes = document.getElementById("reqNotes").value.trim();
+  var field = document.getElementById("reqTitleField");
+  if(!title){
+    field.classList.add("invalid");
+    document.getElementById("reqTitle").focus();
+    return;
+  }
+  field.classList.remove("invalid");
+  var lines = ["السلام عليكم، أبحث عن كتاب غير متوفر في المتجر وأرجو توفيره:", "", "📚 " + title];
+  if(author) lines.push("المؤلف: " + author);
+  if(notes) lines.push("ملاحظات: " + notes);
+  lines.push("", "من فضلكم إخباري بالسعر وموعد التوفر.");
+  window.open(waLink(lines.join("\n")), "_blank", "noopener");
+});
+document.getElementById("reqTitle").addEventListener("input", function(){
+  document.getElementById("reqTitleField").classList.remove("invalid");
+});
+
+render();
+syncCartBadge();
+</script>
+</body>
+</html>
